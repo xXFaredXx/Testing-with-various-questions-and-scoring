@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTest - Система тестирования</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Тестирование (РЕАЛЬНОЕ!)</h1>
+            <p>Профессиональная система тестирования с различными типами вопросов</p>
+        </div>
+    </header>
+
+    <!-- Поле для пользователя -->
+    <div class="user-bar">
+        <div class="user-info">
+            <div id="usernamePanel">
+                <label for="userName">Логин:</label>
+                <input type="text" id="userName" placeholder="Введите ваше имя" maxlength="50">
+            </div>
+            <div id="passwdPanel">
+                <label for="userPasswd">Пароль:</label>
+                <input type="text" id="userPasswd" placeholder="Введите пароль" maxlength="50">
+            </div>
+            <div id="user-btns">
+                <button id="loginUserBtn" class="btn">Войти</button>
+                <button id="registerUserBtn" class="btn">Зарегистрироваться</button>
+                <button id="logoutBtn" class="btn">Выйти</button>
+                <button id="profileBtn" class="btn">Профиль</button>
+                <button id="editTestOpenBtn" class="btn">Редактор тестов</button>
+            </div>
+        </div>
+        <div class="stats-info">
+            <div class="stat">📊 Тестов: <span id="totalTests">0</span></div>
+            <div class="stat">✅ Пройдено: <span id="completedTests">0</span></div>
+            <div class="stat">⭐ Всего баллов: <span id="totalUserScore">0</span></div>
+        </div>
+    </div>
+
+    <!-- Главное окно -->
+    <main class="main-content">
+        <div id="mainWindow" class="window active">
+             <div class="window-header">
+                <h2>Доступные тесты</h2>
+                <p>Выберите тест для прохождения</p>
+            </div>
+            <div id="testsList" class="tests-grid">
+                <div class="loader">Загрузка тестов...</div>
+            </div>
+        </div>
+
+        <!-- Модальное окно профиля -->
+        <div id="profileModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="name-header"></h3>
+                    <button id="closeProfileModal" class="close-modal">&times;</button>
+                </div>
+                <div id="profileContent"></div>
+             </div>
+        </div>
+
+        <!-- Окно тестирования -->
+        <div id="testWindow" class="window">
+            <div class="window-header">
+                <button id="backToTestsBtn" class="btn-back">← Назад к тестам</button>
+                <h2 id="testTitle"></h2>
+                <div id="testProgress" class="test-progress">
+                    <span>Вопросов: <span id="totalQuestionsCount"></span></span>
+                    <span>Макс. баллов: <span id="testMaxScore"></span></span>
+                </div>
+            </div>
+                
+            <div id="questionsContainer" class="questions-container">
+               <div class="loader">Загрузка вопросов...</div>
+            </div>
+
+            <div style="display: flex;
+                        justify-content: center;
+                        gap: 15px;
+                        margin-top: 20px;">
+                <button id="submitTestBtn" class="btn-in-test">
+                    Завершить тест и получить результат
+                </button>
+                <button id="resetTestBtn" class="btn-in-test">
+                    Сбросить все ответы
+                </button>
+            </div>
+
+            <div id="resultModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Результаты тестирования</h3>
+                        <button id="closeResultModal" class="close-modal">&times;</button>
+                    </div>
+                    <div id="resultContent"></div>
+                </div>
+            </div>
+        </div>
+     </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor — Тесты</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .list-item { padding:6px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center; }
+        .field { margin-bottom:8px; }
+        textarea { width:100%; height:80px; }
+        input[type="text"], input[type="number"] { width:100%; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1>Редактор тестов</h1>
+            <p>Профессиональная система тестирования с различными типами вопросов</p>
+        </div>
+    </header>
+
+    <div style="padding: 10px;">
+        <button id="btnRefresh" class="btn">Обновить</button>
+        <button id="btnNewTest" class="btn">Новый тест</button>
+        <button id="btnLogout" class="btn">Выйти из редактора</button>
+    </div>
+
+    <div class="editTestWindow">
+        <div class="adminPanelTest" id="testsPanel">
+            <div class="panelHeader">
+                <h3>Тесты</h3>
+            </div>
+            <div id="testsList"></div>
+        </div>
+
+        <div class="adminPanelTest" id="editorPanel">
+            <div class="panelHeader">
+                <h3 id="editorTitle">Выберите тест или создайте новый</h3>
+            </div>
+            <div id="editorContent"></div>
+        </div>
+    </div>
+
+    <script src="/admin.js"></script>
+</body>
+</html>
